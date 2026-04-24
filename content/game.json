@@ -1,0 +1,314 @@
+{
+  "name": "galaxiga",
+  "domain": "galaxiga.com",
+  "slug": "galaxiga",
+  "genre": "Browser",
+  "iframeUrl": "/game/index.html",
+
+  "seo": {
+    "title": "galaxiga Online – Free Browser Game, No Download",
+    "description": "Play galaxiga free online — Play galaxiga free online — no download, no account needed. No download, no account.",
+    "keywords": ["galaxiga", "galaxiga online", "galaxiga free", "free online game", "browser game"]
+  },
+
+  "homepage": {
+    "heroHeadline": "Play galaxiga — free in your browser",
+    "heroSubtitle": "galaxiga is 100% free. No download, no account. Just open and play.",
+    "lede": "Play galaxiga free online in your browser — Play galaxiga free online — no download, no account needed.",
+    "stats": [
+      { "value": "5+",   "label": "Levels" },
+      { "value": "5",    "label": "Categories" },
+      { "value": "0",    "label": "Downloads Needed" },
+      { "value": "100%", "label": "Free Forever" }
+    ],
+    "about": {
+      "kicker": "What is galaxiga?",
+      "headline": "A fresh take on browser gaming.",
+      "paragraph1": "galaxiga is a free online game you can play instantly in any modern browser. Play galaxiga free online — no download, no account needed.",
+      "paragraph2": "No downloads, no sign-ups. Just open the page and start playing."
+    },
+    "howToPlay": {
+      "headline": "Master galaxiga in minutes.",
+      "subheading": "Simple steps to get you started right away."
+    },
+    "steps": [
+      { "icon": "folder",       "title": "Open the Game",         "desc": "Navigate to the Play page — the game loads instantly in your browser, no installation needed." },
+      { "icon": "eye",          "title": "Learn the Objective",   "desc": "Take a moment to understand the goal. Each level has a clear objective shown on screen." },
+      { "icon": "refresh",      "title": "Take Your First Move",  "desc": "Interact with the game using touch or mouse. Controls are intuitive from the very first try." },
+      { "icon": "puzzle",       "title": "Build Your Strategy",   "desc": "As you progress, discover patterns and develop strategies that make each level easier to beat." },
+      { "icon": "check-circle", "title": "Complete the Level",    "desc": "Finish the objective to unlock the next level. Track your progress and beat your personal best." }
+    ],
+    "categories": [
+      { "name": "Beginner",     "icon": "star",     "color": "#10b981", "bg": "#d1fae5", "img": "/level-thumbs/category-1.webp" },
+      { "name": "Intermediate", "icon": "target",   "color": "#3b82f6", "bg": "#dbeafe", "img": "/level-thumbs/category-2.webp" },
+      { "name": "Advanced",     "icon": "zap",      "color": "#f59e0b", "bg": "#fef3c7", "img": "/level-thumbs/category-3.webp" },
+      { "name": "Expert",       "icon": "trophy",   "color": "#8b5cf6", "bg": "#ede9fe", "img": "/level-thumbs/category-4.webp" },
+      { "name": "Master",       "icon": "crown",    "color": "#ef4444", "bg": "#fee2e2", "img": "/level-thumbs/category-5.webp" }
+    ],
+    "features": [
+      { "icon": "bolt",   "title": "Instant Play",         "desc": "No account, no download. Click Play and you are in within seconds." },
+      { "icon": "target", "title": "Progressive Levels",   "desc": "Start easy and scale up to real challenge. Flow state at every stage." },
+      { "icon": "device", "title": "Play on Any Device",   "desc": "Touch and mouse controls supported. Fully responsive, no app required." },
+      { "icon": "image",  "title": "Beautiful Design",     "desc": "Carefully crafted visuals and audio for an immersive browser game experience." },
+      { "icon": "shield", "title": "Safe for All Ages",    "desc": "No social features, no user-generated content, no data collection." },
+      { "icon": "music",  "title": "Ambient Soundtrack",   "desc": "Calm background music and subtle effects designed to keep you focused." }
+    ],
+    "faq": [
+      { "q": "What is galaxiga?",                "a": "galaxiga is a free browser-based game. Play galaxiga free online — no download, no account needed." },
+      { "q": "Is galaxiga free?",                "a": "Yes — galaxiga is 100% free to play. No paywalls, no premium tiers." },
+      { "q": "Does galaxiga work on mobile?",    "a": "Yes. galaxiga is fully responsive and runs in any modern mobile browser without installation." },
+      { "q": "How many levels are there?",          "a": "galaxiga features multiple levels with increasing difficulty. New content is added regularly." },
+      { "q": "Is galaxiga safe for kids?",       "a": "Yes. galaxiga has no social features, no chat, and no violent imagery. It does not collect personal data from children." },
+      { "q": "Do I need to create an account?",     "a": "No account is required. Just open the Play page and start immediately." }
+    ],
+    "cta": {
+      "headline": "Your next game is one click away.",
+      "subtext": "No signup, no download. Open your browser and start playing in seconds."
+    }
+  },
+
+  "playPage": {
+    "howItWorksSubtitle": "Three simple steps to start playing",
+    "steps": [
+      { "title": "Open galaxiga",    "desc": "Visit the Play page — the game loads instantly, no install needed." },
+      { "title": "Learn the Controls",  "desc": "Follow the on-screen guide to master the basics in under a minute." },
+      { "title": "Play & Progress",     "desc": "Complete levels and unlock new challenges as you improve." }
+    ]
+  },
+
+  "faqPage": {
+    "items": [
+      { "q": "Is galaxiga really free?",              "a": "Yes! galaxiga is 100% free to play. No downloads, no accounts, no hidden paywalls." },
+      { "q": "What devices can I play on?",              "a": "galaxiga works on any modern browser — desktop, tablet, or mobile." },
+      { "q": "How does the game work?",                  "a": "Open the Play page and follow the on-screen instructions to get started immediately." },
+      { "q": "How many levels are there?",               "a": "galaxiga features multiple levels across several categories, with more added regularly." },
+      { "q": "Can I play offline?",                      "a": "galaxiga requires an internet connection to load. Once loaded, gameplay is smooth even on slower connections." },
+      { "q": "Is my progress saved?",                    "a": "Progress is tracked locally in your browser. We are working on cloud save support." },
+      { "q": "Is galaxiga safe for children?",        "a": "Yes! galaxiga contains no violent or inappropriate content and does not collect personal data from children." },
+      { "q": "Do I need to create an account?",          "a": "No account is ever required. Open the Play page and start immediately." }
+    ]
+  },
+
+  "howToPlayPage": {
+    "intro": "galaxiga is a unique browser game where Play galaxiga free online — no download, no account needed. It is easy to pick up but satisfying to master.",
+    "steps": [
+      { "title": "Open the Game",        "desc": "Navigate to the Play page. The game loads instantly — no install or account required." },
+      { "title": "Understand the Goal",  "desc": "Read the on-screen objective. Every level has a clear goal shown before you start." },
+      { "title": "Make Your First Move", "desc": "Use touch or mouse to interact. The controls are intuitive from your very first try." }
+    ],
+    "mechanic": {
+      "title": "Core Mechanic",
+      "desc": "galaxiga uses a unique mechanic that rewards careful thinking and pattern recognition. The more you play, the better you get."
+    },
+    "difficultyProgression": "Early levels introduce the basics. As you progress, new challenges and mechanics are added to keep things fresh and engaging.",
+    "tips": [
+      { "title": "Take your time",           "desc": "Rushing leads to mistakes. Plan your moves before acting." },
+      { "title": "Learn the patterns",       "desc": "Each level has repeating patterns you can recognise and exploit." },
+      { "title": "Use every tool available", "desc": "Make sure you use every mechanic the game offers to your advantage." },
+      { "title": "Practice consistently",    "desc": "Short regular sessions are more effective than long infrequent ones." },
+      { "title": "Stay focused",             "desc": "Minimise distractions to perform at your best each session." }
+    ]
+  },
+
+  "blog": {
+    "headline": "Guides &amp; Strategy",
+    "subheading": "In-depth articles to help you play better and enjoy galaxiga more.",
+    "introParagraph": "Explore practical guides on strategy, tips, and everything about galaxiga. Every article is written to be useful first.",
+    "posts": [
+      {
+        "slug": "getting-started",
+        "title": "Getting Started with galaxiga: A Complete Beginner's Guide",
+        "excerpt": "Everything you need to know to start playing and enjoying galaxiga right away.",
+        "category": "Guide",
+        "readTime": "5 min read",
+        "date": "2026-01-01",
+        "icon": "🗺️",
+        "sections": [
+          {
+            "heading": "What Is galaxiga?",
+            "paragraphs": [
+              "galaxiga is a free browser-based game that you can play instantly — no download, no account, no payment required.",
+              "The game is designed to be accessible for all ages and skill levels, with a progressive difficulty curve that keeps things fresh no matter how experienced you are."
+            ]
+          },
+          {
+            "heading": "How to Open the Game",
+            "paragraphs": [
+              "Simply visit the Play page on this site. The game loads directly in your browser — desktop, tablet, or mobile all work perfectly.",
+              "If it is your first time, take a moment to read the on-screen instructions before diving in. They will give you everything you need to get started."
+            ]
+          },
+          {
+            "heading": "Your First Five Minutes",
+            "paragraphs": [
+              "The first few levels are designed to introduce you to the core mechanics without overwhelming you. Play through them without worrying about your score.",
+              "Once you have finished the first level, you will have a solid understanding of the controls and objectives. Everything else builds naturally from there."
+            ]
+          },
+          {
+            "heading": "Ready to Play?",
+            "paragraphs": [
+              "Now that you know the basics, head to the Play page and jump in. Good luck — and have fun!"
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "tips-and-tricks",
+        "title": "Top Tips & Tricks for galaxiga",
+        "excerpt": "Proven strategies to improve your game, avoid common mistakes, and reach new high scores.",
+        "category": "Strategy",
+        "readTime": "7 min read",
+        "date": "2026-01-05",
+        "icon": "💡",
+        "sections": [
+          {
+            "heading": "Master the Fundamentals First",
+            "paragraphs": [
+              "Before trying advanced strategies, make sure you have fully understood the core mechanic. Every expert technique builds on a solid foundation.",
+              "Spend time in the early levels experimenting with different approaches. There is no penalty for retrying, and each attempt teaches you something new."
+            ]
+          },
+          {
+            "heading": "Think Before You Act",
+            "paragraphs": [
+              "The biggest mistake beginners make is rushing. Take a moment to survey the board before making your move.",
+              "Planning two or three moves ahead dramatically reduces mistakes and leads to much higher scores."
+            ]
+          },
+          {
+            "heading": "Recognise Patterns Early",
+            "paragraphs": [
+              "Most levels in galaxiga follow recognisable patterns. Once you spot these patterns, you can respond to them automatically rather than thinking from scratch every time.",
+              "Keep a mental note of what worked in previous levels. Similar patterns appear throughout the game."
+            ]
+          },
+          {
+            "heading": "Use All Available Mechanics",
+            "paragraphs": [
+              "Make sure you understand every tool the game gives you. Players who use all available mechanics consistently outperform those who rely on one approach.",
+              "Experiment with different combinations until you find strategies that feel natural and effective for your play style."
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "game-benefits",
+        "title": "The Cognitive Benefits of Playing galaxiga",
+        "excerpt": "What science says about how browser games like galaxiga benefit the brain and improve focus.",
+        "category": "Science",
+        "readTime": "6 min read",
+        "date": "2026-01-10",
+        "icon": "🧠",
+        "sections": [
+          {
+            "heading": "Games and the Brain",
+            "paragraphs": [
+              "Research consistently shows that puzzle and strategy games engage multiple cognitive systems simultaneously — including working memory, spatial reasoning, and executive function.",
+              "galaxiga is particularly good at training focused attention, as each level requires sustained concentration to solve effectively."
+            ]
+          },
+          {
+            "heading": "Improved Problem-Solving",
+            "paragraphs": [
+              "Every level in galaxiga presents a unique problem to solve. Regular play builds a mental toolkit of strategies that can transfer to real-world decision-making.",
+              "Studies on game-based learning suggest that players who regularly engage with logic-based games show measurable improvements in planning and strategic thinking."
+            ]
+          },
+          {
+            "heading": "Stress Relief Through Flow",
+            "paragraphs": [
+              "Psychologist Mihaly Csikszentmihalyi described 'flow' as a state of complete absorption in a challenging task. Browser games like galaxiga are particularly good at inducing flow states.",
+              "When you are fully absorbed in a game, the brain suppresses activity in the default mode network — the region associated with rumination and stress. A 15-minute session can act as a genuine mental reset."
+            ]
+          },
+          {
+            "heading": "Safe Screen Time",
+            "paragraphs": [
+              "Not all screen time is equal. Active, goal-directed game play is fundamentally different from passive scrolling. galaxiga keeps the brain engaged rather than numbed.",
+              "For children especially, puzzle and logic games provide structured cognitive challenge that supports development rather than hindering it."
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "how-to-improve",
+        "title": "How to Get Better at galaxiga: 10 Skills That Actually Help",
+        "excerpt": "A practical guide to improving your performance, spotting patterns faster, and solving levels with less frustration.",
+        "category": "Strategy",
+        "readTime": "8 min read",
+        "date": "2026-01-15",
+        "icon": "📈",
+        "sections": [
+          {
+            "heading": "Focus on Consistency, Not Speed",
+            "paragraphs": [
+              "The fastest players are not necessarily the best players. Speed comes naturally after you have mastered the mechanics — trying to rush before that point leads to avoidable errors.",
+              "Aim for consistent, accurate play first. Speed will follow automatically as your familiarity with the game grows."
+            ]
+          },
+          {
+            "heading": "Analyse Your Mistakes",
+            "paragraphs": [
+              "When you fail a level, resist the urge to immediately retry. Take ten seconds to understand what went wrong.",
+              "Most mistakes in galaxiga come from the same few patterns: rushing, missing an obvious option, or failing to plan ahead. Identifying which error you made allows you to correct it."
+            ]
+          },
+          {
+            "heading": "Build a Personal Strategy",
+            "paragraphs": [
+              "Every experienced player develops their own approach. Experiment freely in early levels to discover what works best for you.",
+              "Once you have found an approach that feels natural, refine it rather than starting over. Small improvements to a working strategy outperform frequent complete strategy changes."
+            ]
+          },
+          {
+            "heading": "Play Regularly in Short Sessions",
+            "paragraphs": [
+              "Research on skill acquisition shows that frequent short practice sessions outperform infrequent long sessions. Even ten minutes a day will lead to measurable improvement over time.",
+              "galaxiga is perfectly suited to this approach — each level is short enough to complete in a single focused session."
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "parents-guide",
+        "title": "galaxiga for Kids: A Parent's Complete Guide",
+        "excerpt": "Everything parents need to know about galaxiga — safety, benefits, and how to get the most out of screen time.",
+        "category": "Family",
+        "readTime": "6 min read",
+        "date": "2026-01-20",
+        "icon": "👨‍👩‍👧",
+        "sections": [
+          {
+            "heading": "Is galaxiga Safe for Children?",
+            "paragraphs": [
+              "galaxiga is designed to be fully safe for players of all ages. There are no social features, no user-generated content, no chat rooms, and no in-app purchases.",
+              "The game does not collect personal data from children and does not require account creation of any kind. Your child can play anonymously and safely."
+            ]
+          },
+          {
+            "heading": "What Will My Child Learn?",
+            "paragraphs": [
+              "Games like galaxiga build real cognitive skills: problem-solving, pattern recognition, sustained attention, and strategic thinking.",
+              "Unlike passive screen time, puzzle and logic games require active mental engagement — which research suggests is significantly more beneficial for child development."
+            ]
+          },
+          {
+            "heading": "Tips for Healthy Screen Time",
+            "paragraphs": [
+              "Set a clear time limit before your child starts playing — 20 to 30 minutes per session is a healthy guideline for most age groups.",
+              "Consider playing together occasionally. Games like galaxiga are excellent for collaborative play, and playing together allows you to guide your child's problem-solving approach."
+            ]
+          },
+          {
+            "heading": "COPPA Compliance",
+            "paragraphs": [
+              "galaxiga is designed to comply with the Children's Online Privacy Protection Act (COPPA). We do not knowingly collect personal information from children under 13.",
+              "If you have any concerns about your child's experience, please visit our Parents & Safety page or contact us directly."
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -10,9 +10,25 @@ This is a small browser demo using the generated Galaxiga-style assets.
 - 2 animated boss ships
 - Auto-fire
 - Enemy bullets
-- Score, lives, and simple upgrade system
+- Score, lives, and persistent upgrade economy
+- Hangar menu with points, ship skins, and upgrade purchases
+- 1000-sector space map with 10 visible sectors at a time, galaxy bands every 100 levels, and animated fog of war
 - Upgrade side-pods appear when the player levels up
 - Local Phaser 4 build included under `assets/vendor/` so the demo does not depend on a CDN
+
+## Code structure
+
+```text
+src/main.js                 Phaser boot config
+src/config/constants.js      Game constants, shop definitions, story copy
+src/config/economy.js        Reward, cost, and level progression curves
+src/state/playerState.js     Local save/profile helpers
+src/ui/components.js         Reusable Phaser UI components
+src/scenes/MenuScene.js      Hangar/shop menu
+src/scenes/LevelMapScene.js  Scrollable sector map
+src/scenes/StoryScene.js     Prologue
+src/scenes/GameScene.js      Core shooter gameplay
+```
 
 ## Run it locally
 
@@ -33,7 +49,8 @@ http://localhost:8000
 
 - Move: WASD, arrow keys, or drag/touch
 - Fire: automatic
-- Switch player ship: 1, 2, 3, 4, 5, 6
+- Bomb: B or Space
+- Return to map: Esc
 
 ## Asset notes
 

@@ -6,15 +6,34 @@ export const GAME_H = 720;
 export const PLAYER_TYPES = 6;
 export const PLAYER_FRAMES = 4;
 export const BOLT_FRAMES = 8;
-export const BANK_FX_FRAMES = 8;
-export const ENEMY_TYPES = 10;
-export const ENEMY_FRAMES = 3;
+export const ENEMY_TYPES = 100;
 
 export const PLAYER_ANIM_SEQUENCE = [1, 2, 3, 4, 3, 2];
-export const ENEMY_ANIM_SEQUENCE = [1, 2, 3, 2];
 
-export const STAGE_KEYS = ['stage_ocean', 'stage_city', 'stage_desert'];
-export const STAGE_NAMES = ['CARRIER RUN', 'CITY STRIKE', 'DESERT BASE'];
+export const STAGE_KEYS = [
+  'stage_galaxy_01',
+  'stage_galaxy_02',
+  'stage_galaxy_03',
+  'stage_galaxy_04',
+  'stage_galaxy_05',
+  'stage_galaxy_06',
+  'stage_galaxy_07',
+  'stage_galaxy_08',
+  'stage_galaxy_09',
+  'stage_galaxy_10'
+];
+export const STAGE_NAMES = [
+  'ORION WAKE',
+  'VELA RIFT',
+  'CYGNUS HALO',
+  'ASTRA FORGE',
+  'NADIR VEIL',
+  'HELIX CROWN',
+  'DRACO REACH',
+  'EON SPIRAL',
+  'NOVA EXPANSE',
+  'OMEGA DARK'
+];
 
 export const SHIP_SHOP = [
   { id: 1, name: 'Aegis', price: 0, tint: 0x7fe8ff },
@@ -32,6 +51,20 @@ export const UPGRADE_SHOP = [
     description: 'Begin each run with a stronger cannon level.',
     maxLevel: 5,
     prices: Array.from({ length: 5 }, (_, level) => upgradePrice(360, level))
+  },
+  {
+    id: 'gunMounts',
+    name: 'Gun Mounts',
+    description: 'Adds brighter side guns and improves late-level firing pressure.',
+    maxLevel: 4,
+    prices: Array.from({ length: 4 }, (_, level) => upgradePrice(340, level))
+  },
+  {
+    id: 'engineTuning',
+    name: 'Engine Tuning',
+    description: 'Boosts thruster hardware and makes drag control feel snappier.',
+    maxLevel: 4,
+    prices: Array.from({ length: 4 }, (_, level) => upgradePrice(300, level))
   },
   {
     id: 'bombRack',

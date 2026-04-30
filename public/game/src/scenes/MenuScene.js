@@ -17,6 +17,7 @@ export default class MenuScene extends Phaser.Scene {
   preload() {
     loadUiTextures(this);
     this.load.image('menu_hangar', 'assets/ui/menu_hangar.png');
+    this.load.image('ship_upgrades_sheet', 'assets/generated/sheets/ship_upgrades_sheet_alpha.png');
     for (let ship = 1; ship <= PLAYER_TYPES; ship++) {
       this.load.image(`player_${ship}_1`, `assets/player/player_${String(ship).padStart(2, '0')}_01.png`);
     }
@@ -62,6 +63,12 @@ export default class MenuScene extends Phaser.Scene {
       duration: 1300,
       ease: 'Sine.easeInOut'
     });
+    this.upgradeHologram = this.add.image(GAME_W - 82, 170, 'ship_upgrades_sheet')
+      .setCrop(0, 0, 512, 384)
+      .setScale(0.16)
+      .setAlpha(0.38)
+      .setDepth(4);
+    this.upgradeHologram.setBlendMode(Phaser.BlendModes.ADD);
 
     this.makeButton(24, 292, 202, 44, 'LEVEL MAP', () => this.startRun(), CYAN);
     this.makeButton(254, 292, 202, 44, 'PROLOGUE', () => this.scene.start('StoryScene'), MAGENTA);
@@ -195,31 +202,31 @@ export default class MenuScene extends Phaser.Scene {
 
   renderUpgrades() {
     UPGRADE_SHOP.forEach((upgrade, index) => {
-      const y = 418 + index * 88;
+      const y = 402 + index * 52;
       const level = this.profile.upgrades[upgrade.id] || 0;
       const maxed = level >= upgrade.maxLevel;
       const price = upgrade.prices[level] || 0;
       const canBuy = this.profile.points >= price;
 
-      const upgradeCard = card(this, 28, y - 2, GAME_W - 56, 74, {
+      const upgradeCard = card(this, 28, y - 2, GAME_W - 56, 46, {
         stroke: maxed ? AMBER : CYAN,
         strokeAlpha: maxed ? 0.88 : 0.42,
         interactive: true
       });
       const title = this.add.text(44, y + 9, `${upgrade.name}  ${level}/${upgrade.maxLevel}`, {
         fontFamily: 'monospace',
-        fontSize: '15px',
+        fontSize: '12px',
         color: '#ffffff'
       });
-      const desc = this.add.text(44, y + 31, upgrade.description, {
+      const desc = this.add.text(44, y + 27, upgrade.description, {
         fontFamily: 'system-ui, sans-serif',
-        fontSize: '11px',
+        fontSize: '9px',
         color: '#b7d9ff',
-        wordWrap: { width: 265 }
+        wordWrap: { width: 292 }
       });
-      const action = this.add.text(GAME_W - 48, y + 35, maxed ? 'MAX' : `${price}\nPTS`, {
+      const action = this.add.text(GAME_W - 48, y + 23, maxed ? 'MAX' : `${price}\nPTS`, {
         fontFamily: 'monospace',
-        fontSize: '12px',
+        fontSize: '10px',
         color: maxed || canBuy ? '#ffe08a' : '#77869b',
         align: 'center'
       }).setOrigin(1, 0.5);

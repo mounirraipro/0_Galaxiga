@@ -1,10 +1,10 @@
 import { ECONOMY, galaxyForLevel, visibleLevelWindow } from '../config/economy.js';
 import { GAME_H, GAME_W } from '../config/constants.js';
 import { loadProfile } from '../state/playerState.js';
-import { card, label, loadUiTextures, panel, toast, uiButton, UI, UI_TEXTURES } from '../ui/components.js';
+import { label, loadUiTextures, panel, toast, uiButton, UI, UI_TEXTURES } from '../ui/components.js';
 
-const LIST_TOP = 148;
-const NODE_STEP = 50;
+const LIST_TOP = 140;
+const NODE_STEP = 55;
 
 export default class LevelMapScene extends Phaser.Scene {
   constructor() {
@@ -70,14 +70,9 @@ export default class LevelMapScene extends Phaser.Scene {
     });
     back.nodes.forEach((node) => node.setDepth(32));
 
-    this.mapPanel = panel(this, GAME_W / 2, 379, GAME_W - 36, 558, {
-      fill: UI.bgDark,
-      alpha: 0.9,
-      stroke: UI.cyan,
-      strokeAlpha: 0.34,
-      depth: 1
-    });
-    this.add.rectangle(GAME_W / 2, 379, GAME_W - 86, 514, 0x020614, 0.48).setDepth(2);
+    this.add.rectangle(GAME_W / 2, 380, GAME_W, 572, 0x020614, 0.36).setDepth(1);
+    this.add.line(GAME_W / 2, 107, 24, 0, GAME_W - 24, 0, UI.cyan, 0.18).setDepth(2);
+    this.add.line(GAME_W / 2, GAME_H - 33, 24, 0, GAME_W - 24, 0, UI.cyan, 0.14).setDepth(2);
 
     this.galaxyTitle = label(this, GAME_W / 2, 104, '', {
       size: 15,
@@ -153,22 +148,28 @@ export default class LevelMapScene extends Phaser.Scene {
     const nearFuture = level <= this.profile.unlockedLevel + ECONOMY.levelUnlockBuffer;
     const hidden = !nearFuture;
     const selected = level === this.profile.unlockedLevel;
-    const cardX = 48;
-    const cardY = point.y - 22;
+    const cardX = 50;
+    const cardY = point.y - 23;
     const cardAlpha = hidden ? 0.42 : selected ? 0.98 : 0.78;
-    const frame = card(this, cardX, cardY, 384, 44, {
-      alpha: cardAlpha,
-      interactive: unlocked,
-      stroke: completedStars ? UI.amber : unlocked ? UI.cyan : UI.muted,
-      strokeAlpha: selected ? 0.8 : 0.42
-    }).setDepth(6);
+    const plate = this.add.image(cardX + 192, cardY + 23, UI_TEXTURES.campaignLevelPlate)
+      .setDisplaySize(384, 54)
+      .setAlpha(cardAlpha)
+      .setDepth(6);
+    plate.setTint(completedStars ? 0xffefd0 : unlocked ? 0xffffff : 0x657087);
+    if (unlocked) plate.setInteractive({ useHandCursor: true });
+
+    const accent = this.add.rectangle(cardX + 18, point.y, 3, 32, completedStars ? UI.amber : unlocked ? UI.cyan : UI.muted, selected ? 0.95 : 0.55)
+      .setDepth(8);
+    const glow = this.add.circle(point.x, point.y, selected ? 32 : 27, completedStars ? UI.amber : unlocked ? UI.cyan : UI.muted, selected ? 0.13 : 0.07)
+      .setDepth(7);
+    glow.setBlendMode(Phaser.BlendModes.ADD);
 
     const nodeTexture = completedStars
       ? UI_TEXTURES.nodeCompleted
       : unlocked
         ? UI_TEXTURES.nodeUnlocked
         : UI_TEXTURES.nodeLocked;
-    const node = this.add.image(point.x, point.y, nodeTexture).setDisplaySize(selected ? 54 : 48, selected ? 54 : 48).setDepth(9);
+    const node = this.add.image(point.x, point.y, nodeTexture).setDisplaySize(selected ? 48 : 42, selected ? 48 : 42).setDepth(9);
     node.setAlpha(hidden ? 0.54 : selected ? 1 : 0.82);
 
     const number = label(this, point.x, point.y - 6, `${level}`, {
@@ -179,7 +180,7 @@ export default class LevelMapScene extends Phaser.Scene {
       strokeThickness: 4
     }).setOrigin(0.5).setDepth(10);
 
-    const textX = 118;
+    const textX = 119;
     const status = unlocked ? (completedStars ? 'CLEARED' : selected ? 'NEXT TARGET' : 'OPEN') : hidden ? 'UNKNOWN' : 'LOCKED';
     const title = label(this, textX, point.y - 19, `SECTOR ${level}`, {
       size: 13,
@@ -187,12 +188,12 @@ export default class LevelMapScene extends Phaser.Scene {
       stroke: '#020614',
       strokeThickness: 3
     }).setDepth(10);
-    const sub = label(this, textX, point.y + 2, status, {
+    const sub = label(this, textX, point.y + 3, status, {
       size: 9,
       color: selected ? '#ffe08a' : unlocked ? '#8ff7ff' : '#7c8799'
     }).setDepth(10);
     const stars = this.drawStars(360, point.y - 2, completedStars, hidden);
-    const action = label(this, 408, point.y - 8, unlocked ? 'PLAY' : '--', {
+    const action = label(this, 410, point.y - 8, unlocked ? 'PLAY' : '--', {
       size: 10,
       align: 'right',
       color: unlocked ? '#ffe08a' : '#667085',
@@ -200,7 +201,7 @@ export default class LevelMapScene extends Phaser.Scene {
       strokeThickness: 3
     }).setOrigin(1, 0).setDepth(10);
 
-    const nodes = [frame, node, number, title, sub, action, ...stars];
+    const nodes = [plate, accent, glow, node, number, title, sub, action, ...stars];
 
     const openLevel = () => {
       if (!unlocked) {
@@ -209,7 +210,7 @@ export default class LevelMapScene extends Phaser.Scene {
       }
       this.scene.start('GalaxigaDemo', { level });
     };
-    frame.on('pointerdown', openLevel);
+    plate.on('pointerdown', openLevel);
     node.setInteractive({ useHandCursor: unlocked }).on('pointerdown', openLevel);
     this.levelLayer.addMultiple(nodes);
   }

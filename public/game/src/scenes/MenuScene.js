@@ -1,10 +1,18 @@
 import { GAME_AUDIO, GAME_H, GAME_W, PLAYER_TYPES, SHIP_SHOP, UPGRADE_SHOP } from '../config/constants.js';
 import { buyShip, buyUpgrade, loadProfile, selectShip } from '../state/playerState.js';
-import { card, label as uiLabel, loadUiTextures, panel, progressPips, toast, uiButton, UI } from '../ui/components.js';
+import { label as uiLabel, loadUiTextures, panel, progressPips, toast, uiButton, UI, UI_TEXTURES } from '../ui/components.js';
 
 const CYAN = UI.cyan;
 const MAGENTA = UI.magenta;
 const AMBER = UI.amber;
+const UPGRADE_ICON_TEXTURES = {
+  powerCore: UI_TEXTURES.upgradePowerCore,
+  gunMounts: UI_TEXTURES.upgradeGunMounts,
+  engineTuning: UI_TEXTURES.upgradeEngineTuning,
+  bombRack: UI_TEXTURES.upgradeBombRack,
+  armorPlating: UI_TEXTURES.upgradeArmorPlating,
+  magnetField: UI_TEXTURES.upgradeMagnetField
+};
 
 export default class MenuScene extends Phaser.Scene {
   constructor() {
@@ -29,7 +37,8 @@ export default class MenuScene extends Phaser.Scene {
 
     this.add.image(GAME_W / 2, GAME_H / 2, 'menu_hangar').setDisplaySize(GAME_W, GAME_H);
     this.add.rectangle(GAME_W / 2, GAME_H / 2, GAME_W, GAME_H, 0x020614, 0.34);
-    panel(this, GAME_W / 2, GAME_H - 168, GAME_W - 28, 292, { stroke: CYAN });
+    this.add.rectangle(GAME_W / 2, GAME_H - 168, GAME_W, 292, 0x020614, 0.44);
+    this.add.line(GAME_W / 2, 336, 24, 0, GAME_W - 24, 0, CYAN, 0.18);
 
     this.add.text(24, 24, 'GALAXIGA', {
       fontFamily: 'monospace',
@@ -154,12 +163,12 @@ export default class MenuScene extends Phaser.Scene {
   }
 
   renderShips() {
-    const cardW = 112;
-    const cardH = 88;
-    const startX = 50;
-    const startY = 448;
-    const colGap = 135;
-    const rowGap = 104;
+    const cardW = 118;
+    const cardH = 132;
+    const startX = 43;
+    const startY = 414;
+    const colGap = 139;
+    const rowGap = 142;
     SHIP_SHOP.forEach((ship, index) => {
       const col = index % 3;
       const row = Math.floor(index / 3);
@@ -170,20 +179,23 @@ export default class MenuScene extends Phaser.Scene {
       const selected = this.profile.selectedShip === ship.id;
       const canBuy = this.profile.points >= ship.price;
 
-      const shipCard = card(this, x, y, cardW, cardH, {
-        strokeWidth: 2,
-        stroke: selected ? AMBER : ship.tint,
-        strokeAlpha: selected ? 0.98 : 0.5,
-        interactive: true
-      });
-      const img = this.add.image(cx, y + 28, `player_${ship.id}_1`).setScale(0.52);
-      const name = this.add.text(cx, y + 56, ship.name, {
+      const shipCard = this.add.image(cx, y + cardH / 2, UI_TEXTURES.shipSelectPlate)
+        .setDisplaySize(cardW, cardH)
+        .setInteractive({ useHandCursor: true });
+      shipCard.setAlpha(owned ? 0.96 : 0.58);
+      shipCard.setTint(selected ? 0xfff0c6 : owned ? 0xffffff : 0x697287);
+      const rail = this.add.rectangle(cx, y + 8, cardW - 26, 2, selected ? AMBER : ship.tint, selected ? 0.95 : 0.45);
+      const glow = this.add.circle(cx, y + 50, selected ? 38 : 30, ship.tint, selected ? 0.18 : 0.08);
+      glow.setBlendMode(Phaser.BlendModes.ADD);
+      const img = this.add.image(cx, y + 50, `player_${ship.id}_1`).setScale(0.49);
+      img.setAlpha(owned ? 1 : 0.62);
+      const name = this.add.text(cx, y + 92, ship.name, {
         fontFamily: 'monospace',
         fontSize: '11px',
         color: '#ffffff'
       }).setOrigin(0.5);
       const label = owned ? (selected ? 'ACTIVE' : 'SELECT') : `${ship.price} PTS`;
-      const price = this.add.text(cx, y + 73, label, {
+      const price = this.add.text(cx, y + 110, label, {
         fontFamily: 'monospace',
         fontSize: '10px',
         color: owned || canBuy ? '#9de8ff' : '#77869b'
@@ -196,48 +208,51 @@ export default class MenuScene extends Phaser.Scene {
         this.renderContent();
         this.flashToast(result.ok ? (owned ? 'SHIP SELECTED' : 'SKIN UNLOCKED') : 'NEED MORE POINTS');
       });
-      this.content.addMultiple([shipCard, img, name, price, ...pips]);
+      this.content.addMultiple([shipCard, rail, glow, img, name, price, ...pips]);
     });
   }
 
   renderUpgrades() {
     UPGRADE_SHOP.forEach((upgrade, index) => {
-      const y = 402 + index * 52;
+      const y = 395 + index * 51;
       const level = this.profile.upgrades[upgrade.id] || 0;
       const maxed = level >= upgrade.maxLevel;
       const price = upgrade.prices[level] || 0;
       const canBuy = this.profile.points >= price;
 
-      const upgradeCard = card(this, 28, y - 2, GAME_W - 56, 46, {
-        stroke: maxed ? AMBER : CYAN,
-        strokeAlpha: maxed ? 0.88 : 0.42,
-        interactive: true
-      });
-      const title = this.add.text(44, y + 9, `${upgrade.name}  ${level}/${upgrade.maxLevel}`, {
+      const rowBg = this.add.rectangle(GAME_W / 2, y + 22, GAME_W - 54, 46, 0x071225, maxed ? 0.74 : 0.58)
+        .setInteractive({ useHandCursor: true });
+      rowBg.setStrokeStyle(1, maxed ? AMBER : CYAN, maxed ? 0.62 : 0.24);
+      const iconGlow = this.add.circle(52, y + 22, 26, maxed ? AMBER : CYAN, 0.08);
+      iconGlow.setBlendMode(Phaser.BlendModes.ADD);
+      const icon = this.add.image(52, y + 22, UPGRADE_ICON_TEXTURES[upgrade.id]).setDisplaySize(42, 42);
+      icon.setAlpha(maxed || canBuy ? 1 : 0.62);
+      const title = this.add.text(82, y + 6, `${upgrade.name}  ${level}/${upgrade.maxLevel}`, {
         fontFamily: 'monospace',
         fontSize: '12px',
         color: '#ffffff'
       });
-      const desc = this.add.text(44, y + 27, upgrade.description, {
+      const desc = this.add.text(82, y + 24, upgrade.description, {
         fontFamily: 'system-ui, sans-serif',
         fontSize: '9px',
         color: '#b7d9ff',
-        wordWrap: { width: 292 }
+        wordWrap: { width: 258 }
       });
-      const action = this.add.text(GAME_W - 48, y + 23, maxed ? 'MAX' : `${price}\nPTS`, {
+      const meter = progressPips(this, GAME_W - 126, y + 10, upgrade.maxLevel, level, maxed ? AMBER : CYAN);
+      const action = this.add.text(GAME_W - 48, y + 24, maxed ? 'MAX' : `${price}\nPTS`, {
         fontFamily: 'monospace',
         fontSize: '10px',
         color: maxed || canBuy ? '#ffe08a' : '#77869b',
         align: 'center'
       }).setOrigin(1, 0.5);
 
-      upgradeCard.on('pointerdown', () => {
+      rowBg.on('pointerdown', () => {
         const result = buyUpgrade(upgrade.id);
         this.profile = result.profile;
         this.renderContent();
         this.flashToast(result.ok ? 'UPGRADE INSTALLED' : maxed ? 'ALREADY MAXED' : 'NEED MORE POINTS');
       });
-      this.content.addMultiple([upgradeCard, title, desc, action]);
+      this.content.addMultiple([rowBg, iconGlow, icon, title, desc, action, ...meter]);
     });
   }
 

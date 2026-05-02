@@ -20,19 +20,21 @@ export const STAGE_KEYS = [
   'stage_galaxy_07',
   'stage_galaxy_08',
   'stage_galaxy_09',
-  'stage_galaxy_10'
+  'stage_galaxy_10',
+  'stage_galaxy_11'
 ];
 export const STAGE_NAMES = [
-  'ORION WAKE',
-  'VELA RIFT',
-  'CYGNUS HALO',
-  'ASTRA FORGE',
-  'NADIR VEIL',
-  'HELIX CROWN',
-  'DRACO REACH',
-  'EON SPIRAL',
-  'NOVA EXPANSE',
-  'OMEGA DARK'
+  'EARTH CITY',
+  'HARBOR GRID',
+  'OCEAN REEF',
+  'DESERT RUN',
+  'MILITARY BASE',
+  'LAUNCH COMPLEX',
+  'ATMOSPHERE',
+  'ORBITAL STATION',
+  'LUNAR BASE',
+  'ASTEROID COLONY',
+  'DEEP SPACE'
 ];
 
 export const SHIP_SHOP = [

@@ -25,7 +25,15 @@ export const UI_TEXTURES = {
   chip: 'ui_currency_chip',
   nodeUnlocked: 'ui_node_unlocked',
   nodeCompleted: 'ui_node_completed',
-  nodeLocked: 'ui_node_locked'
+  nodeLocked: 'ui_node_locked',
+  campaignLevelPlate: 'ui_campaign_level_plate',
+  shipSelectPlate: 'ui_ship_select_plate',
+  upgradePowerCore: 'ui_upgrade_power_core',
+  upgradeGunMounts: 'ui_upgrade_gun_mounts',
+  upgradeEngineTuning: 'ui_upgrade_engine_tuning',
+  upgradeBombRack: 'ui_upgrade_bomb_rack',
+  upgradeArmorPlating: 'ui_upgrade_armor_plating',
+  upgradeMagnetField: 'ui_upgrade_magnet_field'
 };
 
 export function loadUiTextures(scene) {
@@ -36,6 +44,14 @@ export function loadUiTextures(scene) {
   scene.load.image(UI_TEXTURES.nodeUnlocked, 'assets/ui/generated/node_unlocked.png');
   scene.load.image(UI_TEXTURES.nodeCompleted, 'assets/ui/generated/node_completed.png');
   scene.load.image(UI_TEXTURES.nodeLocked, 'assets/ui/generated/node_locked.png');
+  scene.load.image(UI_TEXTURES.campaignLevelPlate, 'assets/ui/generated/campaign_level_plate.png');
+  scene.load.image(UI_TEXTURES.shipSelectPlate, 'assets/ui/generated/ship_select_plate.png');
+  scene.load.image(UI_TEXTURES.upgradePowerCore, 'assets/ui/generated/upgrade_power_core.png');
+  scene.load.image(UI_TEXTURES.upgradeGunMounts, 'assets/ui/generated/upgrade_gun_mounts.png');
+  scene.load.image(UI_TEXTURES.upgradeEngineTuning, 'assets/ui/generated/upgrade_engine_tuning.png');
+  scene.load.image(UI_TEXTURES.upgradeBombRack, 'assets/ui/generated/upgrade_bomb_rack.png');
+  scene.load.image(UI_TEXTURES.upgradeArmorPlating, 'assets/ui/generated/upgrade_armor_plating.png');
+  scene.load.image(UI_TEXTURES.upgradeMagnetField, 'assets/ui/generated/upgrade_magnet_field.png');
 }
 
 export function setDepth(nodes, depth) {
